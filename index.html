@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canteen Billing</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo clay" aria-hidden="true">🍛</div>
+  <div><h1>Canteen billing</h1><div class="mu" id="date"></div></div>
+  <nav aria-label="Sections">
+    <button class="btn" data-tab="bill" aria-pressed="true">Billing</button>
+    <button class="btn" data-tab="orders" aria-pressed="false">Orders</button>
+    <button class="btn" data-tab="menu" aria-pressed="false">Menu</button>
+    <button class="btn" id="theme" aria-label="Toggle dark mode">🌙</button>
+  </nav>
+</header>
+<main>
+  <section id="bill" class="grid2">
+    <div class="clay pane">
+      <h2>Menu</h2>
+      <div class="chips" id="chips"></div>
+      <div class="items" id="items"></div>
+    </div>
+    <div class="clay pane">
+      <h2>Current bill</h2>
+      <div id="cart"></div>
+      <div class="tot"><span>Subtotal</span><span id="sub"></span></div>
+      <div class="tot g"><span>Total</span><span id="total"></span></div>
+      <div class="pay">
+        <button class="btn" style="--c:var(--mn)" id="payCash" disabled>💵 Cash</button>
+        <button class="btn" style="--c:var(--sk)" id="payUpi" disabled>📱 UPI</button>
+      </div>
+      <button class="btn sm" id="clear" style="--c:var(--pe);margin-top:14px">Clear bill</button>
+    </div>
+  </section>
+
+  <section id="orders" hidden>
+    <div class="stats">
+      <div class="clay stat"><small>Total sales</small><div id="sAll">₹0</div></div>
+      <div class="clay stat"><small>Cash</small><div id="sCash">₹0</div></div>
+      <div class="clay stat"><small>UPI</small><div id="sUpi">₹0</div></div>
+      <div class="clay stat"><small>Bills</small><div id="sN">0</div></div>
+    </div>
+    <div class="clay pane"><h2>Order history</h2><div class="scroll" id="hist"></div>
+      <button class="btn sm" id="wipe" style="--c:var(--pe);margin-top:14px">Clear history</button></div>
+  </section>
+
+  <section id="menu" hidden>
+    <div class="clay pane">
+      <h2>Manage menu</h2>
+      <div class="form">
+        <input id="nName" placeholder="Item name" aria-label="Item name">
+        <input id="nPrice" type="number" min="1" placeholder="Price ₹" aria-label="Price">
+        <input id="nCat" placeholder="Category" aria-label="Category">
+        <input id="nEmo" placeholder="Emoji" maxlength="4" aria-label="Emoji">
+        <button class="btn" id="add" style="--c:var(--mn)">Add item</button>
+      </div>
+      <div class="scroll" id="mgr"></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="mCash" role="dialog" aria-modal="true" aria-label="Cash payment"><div class="clay sheet">
+  <h2>Cash payment</h2><div class="amt" id="cAmt"></div>
+  <p class="mu">Cash received</p><input id="cIn" type="number" min="0" inputmode="numeric">
+  <div class="chips" style="margin:12px 0" id="quick"></div>
+  <div class="tot g"><span>Change</span><span id="cChg">₹0</span></div>
+  <div class="pay"><button class="btn" style="--c:var(--pe)" data-close>Cancel</button><button class="btn" style="--c:var(--mn)" id="cOk" disabled>Confirm</button></div>
+</div></div>
+
+<div class="modal" id="mUpi" role="dialog" aria-modal="true" aria-label="UPI payment"><div class="clay sheet center">
+  <h2>Pay with UPI</h2><div class="amt" id="uAmt"></div>
+  <img class="qr" alt="UPI QR code. Scan with any UPI app" src="gpay-qr.jpg">
+  <p class="mu">Scan, pay the amount shown, then confirm once the money arrives.</p>
+  <div class="pay"><button class="btn" style="--c:var(--pe)" data-close>Cancel</button><button class="btn" style="--c:var(--sk)" id="uOk">Payment received</button></div>
+</div></div>
+
+<div class="modal" id="mRec" role="dialog" aria-modal="true" aria-label="Receipt"><div class="clay sheet">
+  <div id="receipt"></div>
+  <div class="pay"><button class="btn" style="--c:var(--lv)" onclick="window.print()">Print</button><button class="btn" style="--c:var(--mn)" data-close>New bill</button></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
