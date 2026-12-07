@@ -14,6 +14,7 @@
   <nav aria-label="Sections">
     <button class="btn" data-tab="bill" aria-pressed="true">Billing</button>
     <button class="btn" data-tab="orders" aria-pressed="false">Orders</button>
+    <button class="btn" data-tab="reports" aria-pressed="false">Reports</button>
     <button class="btn" data-tab="menu" aria-pressed="false">Menu</button>
     <button class="btn" id="theme" aria-label="Toggle dark mode">🌙</button>
   </nav>
@@ -49,14 +50,24 @@
       <button class="btn sm" id="wipe" style="--c:var(--pe);margin-top:14px">Clear history</button></div>
   </section>
 
+  <section id="reports" hidden>
+    <div class="chips">
+      <button class="btn sm" data-rng="today" aria-pressed="true">Today</button>
+      <button class="btn sm" data-rng="week" aria-pressed="false">Last 7 days</button>
+      <button class="btn sm" data-rng="all" aria-pressed="false">All time</button>
+    </div>
+    <div id="rpt"></div>
+  </section>
+
   <section id="menu" hidden>
     <div class="clay pane">
-      <h2>Manage menu</h2>
+      <h2>Manage menu &amp; stock</h2>
       <div class="form">
         <input id="nName" placeholder="Item name" aria-label="Item name">
         <input id="nPrice" type="number" min="1" placeholder="Price ₹" aria-label="Price">
         <input id="nCat" placeholder="Category" aria-label="Category">
         <input id="nEmo" placeholder="Emoji" maxlength="4" aria-label="Emoji">
+        <input id="nStock" type="number" min="0" placeholder="Stock" aria-label="Opening stock">
         <button class="btn" id="add" style="--c:var(--mn)">Add item</button>
       </div>
       <div class="scroll" id="mgr"></div>
