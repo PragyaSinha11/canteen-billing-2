@@ -93,3 +93,8 @@ body{
 .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
 .col i{width:100%;border-radius:10px 10px 4px 4px;background:var(--pk);min-height:4px}
 .col small{color:var(--mu)}
+/* Night mode only: white text on unselected report range buttons */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .chips .btn[data-rng][aria-pressed="false"]{color:#fff}
+}
+:root[data-theme="dark"] .chips .btn[data-rng][aria-pressed="false"]{color:#fff}
