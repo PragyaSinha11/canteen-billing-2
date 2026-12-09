@@ -37,6 +37,8 @@ Replace `gpay-qr.jpg` with your own QR image, keeping the same file name.
 - No login, stock tracking or GST
 
 ## Team
-Pragya Sinha, Ansh Mishra, Tanishka Srivastav, Chandraveer Singh, Harshvardhan Singh, Aditya Yadav
+1. Pragya Sinha (A7-09: 2602124),
+2. Ansh Mishra (A7-20: 2601520), 
+3. Tanishka Srivastav (A7-54: 2601566), 4. Chandraveer Singh (A7-24: 2601763), 5. Harshvardhan Singh (A7-29: 2601938), 6. Aditya Yadav (A7-16: 2601922)
 From A7 
 Guided by Mr. Anupam Sir | GNIOT, Greater Noida
