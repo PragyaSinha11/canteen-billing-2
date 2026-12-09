@@ -39,6 +39,9 @@ Replace `gpay-qr.jpg` with your own QR image, keeping the same file name.
 ## Team
 1. Pragya Sinha (A7-09: 2602124),
 2. Ansh Mishra (A7-20: 2601520), 
-3. Tanishka Srivastav (A7-54: 2601566), 4. Chandraveer Singh (A7-24: 2601763), 5. Harshvardhan Singh (A7-29: 2601938), 6. Aditya Yadav (A7-16: 2601922)
+3. Tanishka Srivastav (A7-54: 2601566),
+4. 4. Chandraveer Singh (A7-24: 2601763),
+5. Harshvardhan Singh (A7-29: 2601938),
+6. Aditya Yadav (A7-16: 2601922)
 From A7 
 Guided by Mr. Anupam Sir | GNIOT, Greater Noida
